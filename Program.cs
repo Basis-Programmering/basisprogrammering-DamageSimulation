@@ -4,6 +4,7 @@
     {
         static void Main(string[] args)
         {
+            string history = "";
             int health = 100;
             int hits = 0;
             while (health >= 0)
@@ -14,9 +15,11 @@
                 int damage = Convert.ToInt32(Console.ReadLine());
                 health -= damage;
                 Console.WriteLine($"health after hit: {health}");
+                history += $"{damage} dmg";
+                history+= health>=0 ?" - " : "";
                 hits++;
             }
-            Console.WriteLine($"You killed the player with {hits} hits");
+            Console.WriteLine($"You killed the player with {hits} hits: " + history);
         }
     }
 }
